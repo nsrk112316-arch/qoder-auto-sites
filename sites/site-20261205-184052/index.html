@@ -90,6 +90,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   nav { flex-wrap: wrap; gap: 12px; }
   .hero { padding: 40px 0 32px; }
 }
+
+.toc { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.toc li { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.toc .date { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -99,6 +104,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <nav>
       <a href="#products">商品</a>
       <a href="#reasons">おすすめの理由</a>
+      <a href="#archive">サイト一覧</a>
       <a href="#about">このサイトについて</a>
       <a href="#contact">お問い合わせ</a>
     </nav>
@@ -147,6 +153,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     </div>
   </section>
 
+  <section class="section" id="archive" hidden>
+    <div class="wrap">
+      <h2>公開サイトの目次</h2>
+      <p class="sub">これまでに公開したページの一覧です。<a href="../../">目次ページを開く</a></p>
+      <ul class="toc" id="siteToc"></ul>
+    </div>
+  </section>
+
   <section class="section" id="contact">
     <div class="wrap">
       <h2>お問い合わせ</h2>
@@ -170,5 +184,33 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 
 <!-- ADSENSE: 承認後、この位置に広告コードを貼り付けてください -->
 <aside class="ad-slot" aria-hidden="true"></aside>
+
+<script>
+(function () {
+  var section = document.getElementById('archive');
+  var list = document.getElementById('siteToc');
+  if (!section || !list) return;
+  fetch('../../sites.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.sites)) return;
+      data.sites.slice(0, 30).forEach(function (site) {
+        if (!site || !site.url || !site.title) return;
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = site.url;
+        a.textContent = site.title;
+        var d = document.createElement('span');
+        d.className = 'date';
+        d.textContent = (site.ts || '').slice(0, 10);
+        li.appendChild(a);
+        li.appendChild(d);
+        list.appendChild(li);
+      });
+      if (list.children.length) section.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
