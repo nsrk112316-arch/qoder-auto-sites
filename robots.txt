@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nsrk112316-arch.github.io/qoder-auto-sites/sitemap.xml
