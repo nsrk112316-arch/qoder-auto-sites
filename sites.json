@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-18T09:01:26",
+ "updated": "2026-12-20T09:01:34",
  "sites": [
+  {
+   "slug": "site-20261220-090101",
+   "title": "スリムスタンド",
+   "url": "https://nsrk112316-arch.github.io/qoder-auto-sites/sites/site-20261220-090101/",
+   "ts": "2026-12-20T09:01:34"
+  },
   {
    "slug": "site-20261218-090048",
    "title": "デスクの配線と小物を整理する",
