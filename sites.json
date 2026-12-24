@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-23T09:01:30",
+ "updated": "2026-12-24T09:01:27",
  "sites": [
+  {
+   "slug": "site-20261224-090054",
+   "title": "ペットの留守番を安心にする",
+   "url": "https://nsrk112316-arch.github.io/qoder-auto-sites/sites/site-20261224-090054/",
+   "ts": "2026-12-24T09:01:27"
+  },
   {
    "slug": "site-20261223-090057",
    "title": "キャンプの道具を少なくまとめる",
