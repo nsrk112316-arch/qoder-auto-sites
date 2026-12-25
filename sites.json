@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-24T09:01:27",
+ "updated": "2026-12-25T09:01:40",
  "sites": [
+  {
+   "slug": "site-20261225-090101",
+   "title": "手帳と文房具を仕事の味方にする",
+   "url": "https://nsrk112316-arch.github.io/qoder-auto-sites/sites/site-20261225-090101/",
+   "ts": "2026-12-25T09:01:40"
+  },
   {
    "slug": "site-20261224-090054",
    "title": "ペットの留守番を安心にする",
